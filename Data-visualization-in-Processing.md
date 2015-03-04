@@ -10,7 +10,7 @@
 
 # Outline
 
-1. Intro to JS (morning)
+1. [[Intro to JS|Introduction to Javascript]] (morning)
 2. Intro to JSON (morning)
 3. Coding an interactive data visualization of a social network graph (late morning and afternoon)
 
