@@ -1,10 +1,47 @@
-### Variables
+# Javascript basics
+
+## Variables
+
+There are different types of variables.
 
 ```js
-var a = 2; // This is a comment
+// This is a comment
+var a = 2; // This is a integer
+var b = 2.3; // This is a float
+var c = "Hello"; // This is a string
 ```
 
-### Conditions
+Above are the most basic variable types. And then you have more complex structures like **arrays** and **objects**.
+
+```js
+var arr = ["hello", "world", 1, 4]; // An array is a list of things
+```
+
+Things in arrays are indexed and you can access these things by accessing their index in the array.
+
+```
+console.log(arr[0]); // hello
+console.log(arr[1]); // world
+```
+
+An object, like an array, stores things. But instead of accessing the things by their position on an index, we use **keys**.
+
+```js
+var myCar = {
+	loc: 11,
+	speed: 3
+};
+
+// There are two ways to retrieve the things from an object
+console.log(myCar.loc); // 11
+console.log(myCar["speed"]); // 3
+```
+
+The *keys* of an object are also known as its *properties*.
+
+## Control flow
+
+The flow of a program is controlled mainly by *conditions* and *loops*. Conditions are used to create branches in your code depending the boolean *evaluation* of a statement: you go one branch if the evaluation is true, the other if false.
 
 ```js
 if (condition) {
@@ -14,23 +51,34 @@ if (condition) {
 }
 ```
 
-### Loops
+Examples of evaluations:
 
+```js
+var x = 3;
+console.log(x === 3); // True
+console.log(x < 4); // True
+console.log(x > 5); // False
 ```
+
+Loops are useful when you need to do the same thing multiple times.
+
+```js
 for (var i=0; i<10; i++) {
 	// Some code
 }
 ```
 
-Looping through the properties of an object is different:
+It is very often used to loop through the elements of an array and do something with them.
 
-```
+The syntax for looping through the properties of an object is slightly different:
+
+```js
 for (var key in obj) {
 	// Some code
 }
 ```
 
-### Functions
+## Functions
 
 Declaring functions can be done in two different ways.
 
@@ -48,7 +96,7 @@ var g = function(name) {
 g("John"); // Hello, John 
 ```
 
-### Objects
+# Object-oriented programming in Javascript
 
 A literal object is an object declared manually:
 
@@ -61,9 +109,6 @@ myCar.speed = 5; // You can add properties to the object
 
 myCar.loc++; // You can change an object's properties
 
-console.log(myCar.loc); // 11
-console.log(myCar["loc"]); // 11
-
 // What if there's another car?
 
 var yourCar = {
@@ -74,8 +119,6 @@ yourCar.loc++;
 ```
 
 You have to rewrite the same code for each object. That's not very practical. What if we write a function that will create the objects for us?
-
-### Object-oriented programming in Javascript
 
 ```js
 var Car = function() {
