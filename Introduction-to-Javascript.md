@@ -133,7 +133,7 @@ var yourCar = {
 	loc: 5;
 };
 
-yourCar.loc++;
+yourCar.loc++; // Short notation for: yourCar.loc = yourCar.loc + 1
 ```
 
 You have to rewrite the same code for each object. That's not very practical. What if we write a function that will create the objects for us?
@@ -164,7 +164,7 @@ var Car = function(loc) {
 };
 ```
 
-The code above is correct but it means that every newly created Car object will store its own move function in memory. That's a waste since the functionality is the same for everybody. While every instance of a car has its own specific property values, functionality should be shared across objects. Let's pool the functionality into a single place in memory rather than duplicate it every time we create a new object with the constructor.
+The code above is correct but it means that every newly created Car object will store its own `move` function in memory. That's a waste since the functionality is the same for everybody. While every instance of a car has its own specific property values, functionality should be shared across objects. Let's pool the functionality into a single place in memory rather than duplicate it every time we create a new object with the constructor.
 
 ```js
 var Car = function(loc) {
@@ -190,6 +190,8 @@ var myCar = Car(3);
 myCar.move();
 console.log(myCar.loc); // 4
 ```
+
+In the above, when the `move` function is run on `myCar`, the keyword `this` will be bound to `myCar` (cf. "left of the dot" rule) and so `this.loc++` will increment the value 3.
 
 But what if we have multiple methods? We would have to list all of them in *two places*. Let's store the methods somewhere and add them to the object being created when we create it.
 
