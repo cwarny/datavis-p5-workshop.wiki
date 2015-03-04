@@ -8,9 +8,9 @@ var a = 2; // This is a comment
 
 ```js
 if (condition) {
-	
+	// Some code
 } else {
-	
+	// Some other code
 }
 ```
 
@@ -18,25 +18,39 @@ if (condition) {
 
 ```
 for (var i=0; i<10; i++) {
-	
+	// Some code
+}
+```
+
+Looping through the properties of an object is different:
+
+```
+for (var key in obj) {
+	// Some code
 }
 ```
 
 ### Functions
+
+Declaring functions can be done in two different ways.
 
 ```js
 function f() {
 	console.log("Hello, world");
 };
 
-var f = function(name) {
+f(); // Hello, world
+
+var g = function(name) {
 	console.log("Hello, " + name);
 };
+
+g("John"); // Hello, John 
 ```
 
 ### Objects
 
-Literal object:
+A literal object is an object declared manually:
 
 ```js
 var myCar = {
@@ -45,9 +59,10 @@ var myCar = {
 
 myCar.speed = 5; // You can add properties to the object
 
-// Move the car
+myCar.loc++; // You can change an object's properties
 
-myCar.loc++;
+console.log(myCar.loc); // 11
+console.log(myCar["loc"]); // 11
 
 // What if there's another car?
 
@@ -58,7 +73,9 @@ var yourCar = {
 yourCar.loc++;
 ```
 
-You have to rewrite the same code for each object! No go! What if we write a function that will create the objects for us?
+You have to rewrite the same code for each object. That's not very practical. What if we write a function that will create the objects for us?
+
+### Object-oriented programming in Javascript
 
 ```js
 var Car = function() {
@@ -71,7 +88,9 @@ var myCar = Car();
 var yourCar = Car();
 ```
 
-Functionality should be shared across objects, but each project should have its own properties
+The above is a special kind of function, called a constructor, which defines a class. When you call the function, it returns an object, which can be viewed as an *instance* of the car class. It is good practice to upper-case class names.
+
+The instances of a class returned by a constructor don't just contain properties, but also methods that can modify these properties. See it as the functionality of the object.
 
 ```js
 var Car = function(loc) {
@@ -84,7 +103,7 @@ var Car = function(loc) {
 };
 ```
 
-The code above is correct but it means that every newly created Car object will store its own move function in memory. That's a waste since it's the same for everybody! That's not true for properties: every instance of a car has its own specific property values. Let's pool the functionality into a single place in memory rather than duplicate it every time we create a new object with the constructor.
+The code above is correct but it means that every newly created Car object will store its own move function in memory. That's a waste since the functionality is the same for everybody. While every instance of a car has its own specific property values, functionality should be shared across objects. Let's pool the functionality into a single place in memory rather than duplicate it every time we create a new object with the constructor.
 
 ```js
 var Car = function(loc) {
@@ -99,15 +118,19 @@ var move = function() {
 };
 ```
 
-Enter the keyword "this"!
+To avoid the problem of `obj` no longer being in the scope of the function when extracting the function `move` from the constructor, and hence not having access to the property `loc`, we use the special Javascript keyword `this`, which always refers to the object "at the left of the dot" at call time, when a function is called on an object.
 
 ```js
 var move = function() {
-	this.loc++; // "this" refers to the object "at the left of the dot" at call time
+	this.loc++;
 };
+
+var myCar = Car(3);
+myCar.move();
+console.log(myCar.loc); // 4
 ```
 
-But what if we have multiple methods? We would have to list all of them in two places! Let's store the methods somewhere and add them to the object being created when we create it.
+But what if we have multiple methods? We would have to list all of them in *two places*. Let's store the methods somewhere and add them to the object being created when we create it.
 
 ```js
 var Car = function(loc) {
@@ -124,15 +147,15 @@ var methods = {
 		this.loc++;
 	},
 	on: function() {
-
+		// Some code
 	},
 	off: function() {
-
+		// Some code
 	}
 };
 ```
 
-Not a good practice to have this storage for methods available in the global scope. We don't want everyone to be able to access those methods! Let's store it in the class function itself! Indeed, in Javascript, functions can also hold properties!
+However, storing methods in the global scope like that is not a good practice. We don't want everyone to be able to access those methods, but only objects of that class. Could we somehow store the methods at the level of the class itself? But, you might think, the class definition is a function! Well, actually, in Javascript, functions can also hold properties:
 
 ```js
 var f = function(name) {
@@ -140,9 +163,12 @@ var f = function(name) {
 };
 
 f.a = "Hello";
+
+f("John"); // Hello, John
+console.log(f.a); // Hello
 ```
 
-Therefore:
+Therefore, let's store the methods as a property of the Car class/function:
 
 ```js
 var Car = function(loc) {
@@ -159,24 +185,24 @@ Car.methods = {
 		this.loc++;
 	},
 	on: function() {
-
+		// Some code
 	},
 	off: function() {
-
+		// Some code
 	}
 };
 ```
 
-The for loop seems kind of weird. Do we really need to copy all these pointers to all methods? Delegations!
+The for loop seems kind of weird. Do we really need to copy all these pointers to all methods? Actually, Javascript has the concept of **delegation** between objects. Defining a delegation relationship of object `b` to object `a` means that a failed property lookup in `b` (trying to access in `b` a property that `b` does not have will be forwarded to a lookup on `a`.
 
 ```js
 var a = {someProperty: 2};
-var b = Object.create(a);
+var b = Object.create(a); // This is the syntax to establish a delegation relationship
 
-console.log(b.someProperty);
+console.log(b.someProperty); // 2
 ```
 
-Therefore:
+Therefore, we can use that technique in our Car class to avoid copying pointers to each method:
 
 ```js
 var Car = function(loc) {
@@ -190,24 +216,22 @@ Car.methods = {
 		this.loc++;
 	},
 	on: function() {
-
+		// Some code
 	},
 	off: function() {
-
+		// Some code
 	}
 };
 ```
 
-Since this pattern is so common, Javascript simplified it and has it built in.
-
-Every function in Javascript has a built-in property called "prototype" that will hold the methods in case you turn that function into a class.
+Since this overall pattern is so common, Javascript simplified it and built it in. Every function in Javascript has a built-in property called `prototype` that will hold the methods in case you turn that function into a class.
 
 ```js
 var f = function(name) {
 	console.log("Hello, " + name);
 };
 
-console.log(f.prototype);
+console.log(f.prototype); // {}
 ```
 
 Therefore:
@@ -218,11 +242,11 @@ Car.prototype.move = function() {
 };
 
 Car.prototype.on = function() {
-	
+	// Some code
 };
 
 Car.prototype.off = function() {
-	
+	// Some code
 };
 
 var Car = function(loc) {
@@ -232,7 +256,7 @@ var Car = function(loc) {
 };
 ```
 
-Furthermore, if we use the keyword "new" when creating an instance of car, Javascript will add for you the repetitive lines
+Furthermore, if we use the keyword `new` when creating an instance of car, Javascript will add for you the repetitive lines, so you don't need to write them yourself. Also, it will bind the special keyword `this` to the object holding the methods of the class.
 
 ```js
 var Car = function(loc) {
@@ -244,7 +268,7 @@ var Car = function(loc) {
 var myCar = new Car(4);
 ```
 
-So now we can write our Car class as follows:
+Finally, we get the standard way of writing a class in Javascript:
 
 ```js
 var Car = function(loc) {
@@ -255,3 +279,5 @@ Car.prototype.move = function() {
 	this.loc++;
 };
 ```
+
+This pattern is known as the **pseudo-classical** pattern of writing classes in Javascript. The name comes from the fact that it imitates the pattern of other classical object-oriented programming languages.
