@@ -96,6 +96,15 @@ var g = function(name) {
 g("John"); // Hello, John 
 ```
 
+Function `f` does not take any input, while `g` does take `name` as an input. If you want your function to *return* some output:
+
+```js
+function h(x) {
+	return x*2;
+}
+
+h(3); // 6
+```
 A function also defines a **scope**. A scope is whatever objects/variables the program interpreter (the machine running your program) is "aware" of at some point while running your program.
 
 ```js
@@ -126,17 +135,19 @@ myCar.speed = 5; // You can add properties to the object
 myCar.loc++; // You can change an object's properties
 ```
 
-What if there's another car?
+The line `myCar.loc++` is short notation for `yourCar.loc = yourCar.loc + 1`.
+
+Now, what if there's another car?
 
 ```js
 var yourCar = {
 	loc: 5;
 };
 
-yourCar.loc++; // Short notation for: yourCar.loc = yourCar.loc + 1
+yourCar.loc++;
 ```
 
-You have to rewrite the same code for each object. That's not very practical. What if we write a function that will create the objects for us?
+You would have to rewrite the same code for each object. That's not very practical. What if we write a function that will create the objects for us?
 
 ```js
 var Car = function() {
