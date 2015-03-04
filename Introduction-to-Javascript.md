@@ -96,6 +96,22 @@ var g = function(name) {
 g("John"); // Hello, John 
 ```
 
+A function also defines a **scope**. A scope is whatever objects/variables the program interpreter (the machine running your program) is "aware" of at some point while running your program.
+
+```js
+var x = 4;
+
+function f() {
+	var y = 3;
+	console.log(x);
+}
+
+f(); // 4
+console.log(y); // Error
+```
+
+In the above, the variable `x` is accessible from within the function `f`, but the variable `y`, defined within the scope of `f` is not accessible in the so-called *global* scope.
+
 # Object-oriented programming in Javascript
 
 A literal object is an object declared manually:
@@ -108,9 +124,11 @@ var myCar = {
 myCar.speed = 5; // You can add properties to the object
 
 myCar.loc++; // You can change an object's properties
+```
 
-// What if there's another car?
+What if there's another car?
 
+```js
 var yourCar = {
 	loc: 5;
 };
