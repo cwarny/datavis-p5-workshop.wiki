@@ -352,6 +352,8 @@ var Car = function(loc) {
 Car.prototype.move = function() {
 	this.loc++;
 };
+
+var myCar = new Car(4); // Instantiating a car object
 ```
 
 This pattern is known as the **pseudo-classical** pattern of writing classes in Javascript. The name comes from the fact that it imitates the pattern of other classical object-oriented programming languages.
