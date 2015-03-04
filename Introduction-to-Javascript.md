@@ -1,15 +1,28 @@
-
-Variables
+### Variables
 
 ```js
-var a = 2;
+var a = 2; // This is a comment
 ```
 
-Conditions
+### Conditions
 
-Loops
+```js
+if (condition) {
+	
+} else {
+	
+}
+```
 
-Functions
+### Loops
+
+```
+for (var i=0; i<10; i++) {
+	
+}
+```
+
+### Functions
 
 ```js
 function f() {
@@ -21,7 +34,9 @@ var f = function(name) {
 };
 ```
 
-Literal object
+### Objects
+
+Literal object:
 
 ```js
 var myCar = {
