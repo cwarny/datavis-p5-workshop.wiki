@@ -249,7 +249,7 @@ var Car = function(loc) {
 	var obj = {};
 	obj.loc = loc;
 	for (var f in Car.methods) {
-		obj.f = methods[f];
+		obj.f = Car.methods[f];
 	}
 	return obj;
 };
