@@ -25,3 +25,10 @@
 * Language of the web
 * The future will be less and less desktop-based apps and more and more web-based apps
 * Easy to share your creations with the world
+
+# Requirements
+
+* Have Python installed
+* Use a good text editor ([Sublime Text](www.sublimetext.com))
+* Use Chrome
+* Get the data: [http://bit.ly/p5js-workshop-data](http://bit.ly/p5js-workshop-data)
