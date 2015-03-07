@@ -32,3 +32,7 @@
 * Use a good text editor ([Sublime Text](www.sublimetext.com))
 * Use Chrome
 * Get the data: [http://bit.ly/p5js-workshop-data](http://bit.ly/p5js-workshop-data)
+
+# Feedback
+
+* Feedback form: [http://bit.ly/p5js-workshop-feedback](http://bit.ly/p5js-workshop-feedback)
